@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple II Peek, Poke and Call List</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>Apple II Address Lookup</h1>
+    <p class="lede">
+      Search Apple II firmware, DOS 3.3, vectors, and softswitch addresses by unsigned decimal,
+      signed decimal, hex, section, type, or usage text.
+    </p>
+
+    <section class="panel">
+      <div class="controls">
+        <div>
+          <label for="query">Lookup</label>
+          <input id="query" type="text" placeholder="Examples: 49152, -151, $C000, keyboard, DOS">
+        </div>
+        <div>
+          <label for="typeFilter">Type Filter</label>
+          <select id="typeFilter">
+            <option value="">All types</option>
+            <option value="CALL">CALL</option>
+            <option value="PEEK">PEEK</option>
+            <option value="POKE">POKE</option>
+            <option value="SOFTSWITCH">SOFTSWITCH</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">
+        Exact address lookups match single addresses and ranges. Text search also matches section,
+        type, notes, and usage.
+      </p>
+      <p id="summary" class="summary"></p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
